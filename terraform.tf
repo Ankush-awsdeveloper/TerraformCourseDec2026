@@ -11,7 +11,7 @@ terraform {
 
   backend "s3" {
     bucket = "tf-statefile-bucket-31oct"
-    region = "value"
+    region = "us-east-1"
     dynamodb_table = "terraform-dev-state-table"
     
   }
