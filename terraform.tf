@@ -9,12 +9,7 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket = "tf-statefile-bucket-31oct"
-    region = "us-east-1"
-    dynamodb_table = "terraform-dev-state-table"
-    
-  }
+  backend "s3" {}
 }
 
 provider "aws" {
