@@ -27,6 +27,8 @@ jobs:
           echo "Repository=${{ github.repository }}"
           echo "Ref=${{ github.ref }}"
           echo "Event=${{ github.event_name }}"
+          echo "Region=${{ secrets.AWS_REGION }}"
+          echo "Role=${{ secrets.AWS_ROLE }}"
 
       - name: Configure AWS credentials from AWS account
         uses: aws-actions/configure-aws-credentials@v4.0.2
