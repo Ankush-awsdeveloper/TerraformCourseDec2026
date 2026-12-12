@@ -22,8 +22,19 @@ jobs:
       - name: Git checkout
         uses: actions/checkout@v3
 
+      - name: Debug GitHub Context
+        run: |
+          echo "Repository=${{ github.repository }}"
+          echo "Ref=${{ github.ref }}"
+          echo "Event=${{ github.event_name }}"
+          echo "Region=${{ secrets.AWS_REGION }}"
+          echo "Role=${{ secrets.AWS_ROLE }}"
+          echo "Repository=${{ github.repository }}"
+          echo "HeadRepo=${{ github.event.pull_request.head.repo.full_name }}"
+          echo "BaseRepo=${{ github.event.pull_request.base.repo.full_name }}"
+
       - name: Configure AWS credentials from AWS account
-        uses: aws-actions/configure-aws-credentials@v1
+        uses: aws-actions/configure-aws-credentials@v4.0.2
         with:
           role-to-assume: ${{ secrets.AWS_ROLE }}
           aws-region: ${{ secrets.AWS_REGION }}
